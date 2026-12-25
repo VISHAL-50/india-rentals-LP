@@ -1,0 +1,292 @@
+/* =============================================================
+   Festive navbar + hero (Christmas)
+   Loaded after styles.css. To remove the theme after the season,
+   delete the <link> to this file and the .festive-* elements.
+   ============================================================= */
+:root {
+  --fx-pine: #0c3b2e;
+  --fx-red: #c01c28;
+  --fx-red-deep: #5a0810;
+  --fx-gold: #f3c04b;
+  --fx-gold-light: #ffe59a;
+  --fx-snow: #fff7ee;
+  --fx-side: var(--page-side);     /* white margin beside the banner (styles.css) */
+  --fx-pad: clamp(18px, 4.2vw, 76px);
+  --fx-display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+}
+
+/* ---------- Garlands in the page corners ---------- */
+.festive-garland {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(7vw, 140px);
+  z-index: 1;
+  pointer-events: none;
+}
+.festive-garland-right { left: auto; right: 0; transform: scaleX(-1); }
+@media (min-width: 1100px) { .festive-garland { display: block; } }
+
+/* ---------- Navbar: top edge of the banner ---------- */
+.navbar,
+.navbar.is-scrolled {
+  margin: clamp(12px, 2.6vw, 44px) var(--fx-side) 0;
+  background: var(--fx-pine);
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  box-shadow: none;
+}
+.navbar .nav-inner {
+  max-width: none;
+  height: 80px;
+  padding-inline: var(--fx-pad);
+}
+.navbar .brand {
+  background: #fff;
+  padding: 10px 18px;
+  border-radius: 12px;
+}
+.navbar .brand .brand-logo { height: 36px; }
+
+.navbar .btn-primary,
+.hero-ctas .btn-primary {
+  background: linear-gradient(180deg, var(--fx-gold-light), var(--fx-gold));
+  border-color: var(--fx-gold);
+  color: var(--fx-red-deep);
+}
+.navbar .btn-primary:hover,
+.hero-ctas .btn-primary:hover {
+  background: var(--fx-gold-light);
+  border-color: var(--fx-gold-light);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.navbar a:focus-visible,
+.hero a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- Hero: body of the banner ---------- */
+.hero {
+  margin: 0 var(--fx-side) clamp(20px, 3vw, 48px);
+  padding: 72px 0 156px;
+  border-radius: 0 0 26px 26px;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 8% 22%, rgba(255, 170, 80, 0.16) 0 26px, transparent 28px),
+    radial-gradient(circle at 47% 12%, rgba(255, 150, 80, 0.12) 0 18px, transparent 20px),
+    radial-gradient(circle at 93% 64%, rgba(255, 170, 80, 0.14) 0 30px, transparent 32px),
+    radial-gradient(circle at 56% 60%, rgba(255, 190, 100, 0.10) 0 22px, transparent 24px),
+    radial-gradient(ellipse 70% 80% at 45% 40%, #a30f1c 0%, #6f0912 48%, #3a0408 100%);
+}
+.hero::before {                    /* light string under the navbar */
+  inset: 0 0 auto;
+  height: 48px;
+  background: url("../assets/festive/lights.svg") left top / 240px 48px repeat-x;
+  z-index: 1;
+}
+.hero::after {                     /* gold snowflakes on the wall */
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  background: url("../assets/festive/flakes.svg") center top / cover no-repeat;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.hero .hero-grid {
+  max-width: none;
+  padding-inline: var(--fx-pad);
+  grid-template-columns: minmax(0, 700px) minmax(0, 480px);
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(28px, 3.5vw, 64px);
+  z-index: 2;
+}
+
+/* ---------- Copy ---------- */
+.hero .hero-title {
+  font-family: var(--fx-display);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 4.5vw, 5.1rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  color: #fff;
+  max-width: none;
+  margin: 0;
+  text-wrap: balance;
+}
+.hero .hero-title .title-accent {  /* gold ribbon */
+  position: relative;
+  display: table;
+  margin: 22px 0 14px 20px;
+  padding: 0.3em 1em 0.2em;
+  font-size: 0.52em;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #7a0b15;
+  background: linear-gradient(180deg, #ffeeb5, var(--fx-gold) 60%, #dfa132);
+  border-radius: 3px;
+}
+.hero .title-accent::before,
+.hero .title-accent::after {       /* folded ribbon tails */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 9px;
+  width: 38px;
+  height: 100%;
+  background: linear-gradient(180deg, #d59a2c, #a96d12);
+}
+.hero .title-accent::before { left: -20px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
+.hero .title-accent::after { right: -20px; clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); }
+.festive-holly { position: absolute; right: -26px; top: -24px; width: 62px; max-width: none; }
+
+.hero .hero-subhead {
+  margin: 22px 0 0;
+  max-width: 60ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #ffe9df;
+}
+.hero .hero-usecases { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero .hero-usecases li {
+  padding: 5px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--fx-gold-light);
+  background: rgba(45, 2, 7, 0.5);
+  border: 1px solid rgba(255, 229, 154, 0.4);
+  border-radius: 50px;
+}
+.hero .hero-usecase-note { margin: 12px 0 0; font-size: 0.95rem; color: #ffe9df; }
+
+.hero .hero-valueprops {           /* white outlined box, like the offer box */
+  display: flex;
+  flex-wrap: nowrap;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px 0 0;
+  padding: 0;
+  gap: 0;
+  border: 3px solid #fff;
+  border-radius: 18px;
+}
+.hero .hero-valueprops li {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 13px clamp(10px, 1vw, 18px) 10px;
+  font-family: var(--fx-display);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.45vw, 1.6rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.hero .hero-valueprops li + li { border-left: 1px solid rgba(255, 255, 255, 0.4); }
+.hero .hero-valueprops li svg,
+.hero .hero-valueprops li i { display: none; }
+
+.hero .hero-ctas { margin: 24px 0 0; }
+.hero .hero-ctas .btn { font-size: 1.08rem; padding: 0.95rem 2.2rem; }
+
+/* ---------- Form: gift card with a bow ---------- */
+.hero .hero-form-wrap { width: 100%; justify-self: end; }
+.festive-bow {
+  position: absolute;
+  z-index: 1;
+  top: -46px;
+  left: 50%;
+  width: 120px;
+  margin-left: -60px;
+  pointer-events: none;
+}
+.hero .lead-form {
+  padding: 54px 26px 12px;
+  background: var(--fx-snow);
+  border: 0;
+  border-top: 10px solid var(--fx-gold);
+  border-radius: 20px;
+  box-shadow: 0 24px 50px rgba(30, 0, 4, 0.45);
+}
+.hero .lead-form-head { margin-bottom: 16px; text-align: center; }
+.hero .lead-form-head h2 {
+  font-family: var(--fx-display);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #8a0f1a;
+}
+.hero .field label { color: #3d1a1c; }
+.hero .field label .req { color: var(--fx-red); }
+.hero .field input,
+.hero .field select { background-color: #fff; border-color: #d9c3b6; color: #2c1213; }
+.hero .field input::placeholder { color: #80706b; }
+.hero .field input:focus,
+.hero .field select:focus { border-color: var(--fx-red); box-shadow: 0 0 0 3px rgba(192, 28, 40, 0.18); }
+.hero .lead-form .btn-primary { background: var(--fx-red); border-color: var(--fx-red); }
+.hero .lead-form .btn-primary:hover { background: #8a0f1a; border-color: #8a0f1a; box-shadow: none; }
+
+/* ---------- Scene ---------- */
+.festive-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.festive-scene img { position: absolute; max-width: none; }
+.festive-ornaments { display: none; top: 0; left: 53.5%; width: 190px; }
+.festive-ground { position: absolute; left: 0; bottom: -1px; width: 100%; height: 118px; }
+.festive-devices { bottom: 20px; left: calc(var(--fx-pad) + 262px); width: clamp(340px, 27vw, 440px); }
+@media (min-width: 1560px) { .festive-ornaments { display: block; } }
+
+/* ---------- Snowfall (transform only) ---------- */
+.festive-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.festive-snow i {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.6;
+  animation: festive-fall var(--d) linear var(--w) infinite;
+}
+@keyframes festive-fall { to { transform: translate3d(36px, 1100px, 0); } }
+
+/* ---------- Smaller screens ---------- */
+@media (min-width: 981px) and (max-width: 1300px) {
+  .hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
+  .hero .lead-form { padding-inline: 20px; }
+  .hero .field label { font-size: 0.76rem; letter-spacing: 0; white-space: nowrap; }
+}
+@media (max-width: 980px) {
+  .hero .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 74px; }
+  .hero .hero-form-wrap { justify-self: stretch; }
+  .hero { padding-bottom: 236px; }
+  .hero::after { display: none; }
+  .hero .hero-title { font-size: 4.2rem; }
+  .festive-devices { left: 50%; width: 400px; transform: translateX(-50%); }
+}
+@media (max-width: 760px) {
+  .navbar, .navbar.is-scrolled { border-radius: 20px 20px 0 0; }
+  .navbar .nav-inner { height: 68px; justify-content: center; }
+  .navbar .brand { padding: 9px 14px; }
+  .navbar .brand .brand-logo { height: 30px; }
+  .hero { padding: 62px 0 214px; border-radius: 0 0 20px 20px; }
+  .hero .hero-title { font-size: clamp(2.5rem, 11.5vw, 4rem) !important; }
+  .hero .hero-title .title-accent { margin-left: 14px; padding-inline: 0.7em; font-size: clamp(1.25rem, 6.2vw, 2.1rem); }
+  .hero .title-accent::before { left: -14px; }
+  .hero .title-accent::after { right: -14px; }
+  .festive-holly { width: 48px; right: -16px; top: -22px; }
+  .hero .hero-subhead { font-size: 1rem; }
+  .festive-devices { width: min(330px, 88%); }
+  .festive-ground { height: 90px; }
+}
+@media (max-width: 560px) {
+  .hero .hero-valueprops { width: 100%; flex-direction: column; }
+  .hero .hero-valueprops li { padding: 11px 18px 8px; font-size: 1.4rem; }
+  .hero .hero-valueprops li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.4); }
+}
+@media (prefers-reduced-motion: reduce) { .festive-snow { display: none; } }
